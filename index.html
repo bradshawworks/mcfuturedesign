@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Primary Local SEO Meta Tags -->
+    <title>MC Future Design | Remodeling &amp; Renovation in Orlando, FL</title>
+    <meta name="description" content="MC Future Design offers premier residential remodeling and renovation in Orlando, FL and surrounding areas—specializing in kitchens, bathrooms, patios & terraces, vinyl & tile flooring, painting, doors, windows, plumbing, and electrical.">
+    <meta name="keywords" content="MC Future Design, Orlando remodeling, Orlando renovation, kitchen remodel Orlando FL, bathroom remodel Orlando, patios and terraces Orlando, vinyl and tile flooring, interior and exterior painting, door and window installation, plumbing and electrical Orlando">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="MC Future Design">
+
+    <!-- Local Geo Meta Tags (Orlando, FL) -->
+    <meta name="geo.region" content="US-FL">
+    <meta name="geo.placename" content="Orlando">
+    <meta name="geo.position" content="28.5383;-81.3792">
+    <meta name="ICBM" content="28.5383, -81.3792">
+
+    <!-- Open Graph / Social Sharing Meta Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="MC Future Design | Remodeling &amp; Renovation in Orlando, FL">
+    <meta property="og:description" content="Precision craftsmanship and residential remodeling serving Orlando, FL &amp; surrounding areas. Call or text 786-778-2790.">
+    <meta property="og:image" content="logo.jpg">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="es_US">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="MC Future Design | Remodeling &amp; Renovation in Orlando, FL">
+    <meta name="twitter:description" content="Complete residential remodeling and renovation serving Orlando, FL &amp; surrounding areas.">
+    <meta name="twitter:image" content="logo.jpg">
+
+    <!-- Schema.org JSON-LD Local Business Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "HomeAndConstructionBusiness",
+      "name": "MC Future Design",
+      "description": "Residential remodeling and renovation company serving Orlando, FL and surrounding Central Florida areas.",
+      "image": "logo.jpg",
+      "logo": "logo.jpg",
+      "telephone": "+1-786-778-2790",
+      "email": "mcfuturedesign9@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Orlando",
+        "addressRegion": "FL",
+        "addressCountry": "US"
+      },
+      "areaServed": [
+        { "@type": "City", "name": "Orlando", "containedInPlace": { "@type": "State", "name": "Florida" } },
+        { "@type": "City", "name": "Winter Park", "containedInPlace": { "@type": "State", "name": "Florida" } },
+        { "@type": "City", "name": "Kissimmee", "containedInPlace": { "@type": "State", "name": "Florida" } },
+        { "@type": "City", "name": "Altamonte Springs", "containedInPlace": { "@type": "State", "name": "Florida" } },
+        { "@type": "City", "name": "Lake Nona", "containedInPlace": { "@type": "State", "name": "Florida" } }
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Remodeling & Renovation Services",
+        "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Kitchen & Bathroom Remodels" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Patios & Terraces" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Flooring (Vinyl & Tile)" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Interior & Exterior Painting" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Door & Window Installation" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Plumbing & Electrical Work" } }
+        ]
+      }
+    }
+    </script>
+
+    <!-- Google Fonts: Cinzel (Display) & Inter (Body UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', 'sans-serif'],
+                        display: ['"Cinzel"', 'serif'],
+                    },
+                    colors: {
+                        slateDeep: '#111827',
+                        navySurface: '#182236',
+                        cobalt: '#2563EB',
+                        skyElectric: '#38BDF8',
+                        silverLight: '#F8FAFC',
+                        silverMuted: '#CBD5E1',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Dissolve Reveal Animation for Services */
+        .dissolve-item {
+            opacity: 0;
+            filter: blur(8px);
+            transform: translateY(14px);
+            transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
+                        filter 1s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, filter, transform;
+        }
+
+        .dissolve-item.is-visible {
+            opacity: 1;
+            filter: blur(0px);
+            transform: translateY(0);
+        }
+
+        /* Architectural Service Row Underline Sweep */
+        .service-row {
+            position: relative;
+        }
+        .service-row::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: linear-gradient(90deg, #2563EB 0%, #38BDF8 65%, #F8FAFC 100%);
+            transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+        }
+        .service-row:hover::after {
+            width: 100%;
+        }
+
+        /* Prevent background scroll when lightbox is open */
+        body.modal-open {
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="bg-slateDeep text-silverLight font-sans antialiased selection:bg-cobalt selection:text-white overflow-x-hidden">
+
+    <!-- =====================================================================
+         STICKY TOP NAVIGATION HEADER WITH LOGO & EN/ES TOGGLE
+    ====================================================================== -->
+    <header class="sticky top-0 z-40 bg-slateDeep/85 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-4">
+            
+            <!-- Brand Logo & Name -->
+            <a href="#top" class="flex items-center gap-3.5 group focus:outline-none">
+                <img 
+                    src="logo.jpg" 
+                    alt="MC Future Design Logo" 
+                    onerror="this.onerror=null; this.src='https://placehold.co/96x96/182236/38BDF8?text=MC';"
+                    class="h-12 w-12 sm:h-14 sm:w-14 rounded-full object-cover border border-skyElectric/40 shadow-md group-hover:border-skyElectric transition-colors"
+                />
+                <div class="flex flex-col">
+                    <span class="font-display text-base sm:text-xl font-bold tracking-[0.14em] text-silverLight uppercase leading-tight">
+                        MC Future Design
+                    </span>
+                    <span data-i18n="headerTagline" class="text-[10px] sm:text-xs tracking-[0.22em] text-skyElectric uppercase font-medium">
+                        Remodeling &amp; Renovation
+                    </span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation & Language Toggle -->
+            <div class="flex items-center gap-3 sm:gap-8">
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium tracking-wider uppercase text-silverMuted">
+                    <a href="#services" data-i18n="navServices" class="hover:text-skyElectric transition-colors py-2">Services</a>
+                    <a href="#work" data-i18n="navWork" class="hover:text-skyElectric transition-colors py-2">Our Work</a>
+                    <a href="#contact" data-i18n="navContact" class="hover:text-skyElectric transition-colors py-2">Contact</a>
+                </nav>
+
+                <!-- Bilingual Toggle Button (English / Spanish) -->
+                <button 
+                    type="button" 
+                    id="lang-toggle-btn"
+                    onclick="toggleLanguage()" 
+                    aria-label="Translate page between English and Spanish"
+                    class="px-3.5 py-2 rounded-lg bg-navySurface hover:bg-cobalt/25 border border-skyElectric/40 hover:border-skyElectric text-xs sm:text-sm font-semibold tracking-wider text-silverLight transition-all duration-200 shadow-sm cursor-pointer"
+                >
+                    <span id="lang-label">EN / ES</span>
+                </button>
+
+                <!-- Mobile Menu Button -->
+                <button 
+                    type="button" 
+                    id="mobile-menu-btn" 
+                    aria-label="Toggle Menu"
+                    class="md:hidden p-2.5 rounded-lg bg-navySurface border border-white/10 text-silverLight hover:text-skyElectric focus:outline-none cursor-pointer"
+                >
+                    <svg id="icon-menu-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    <svg id="icon-menu-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-navySurface border-b border-white/10 px-6 py-4 space-y-2">
+            <a href="#services" data-i18n="navServices" class="mobile-link block py-3 text-sm font-medium tracking-widest uppercase text-silverMuted hover:text-skyElectric border-b border-white/5">Services</a>
+            <a href="#work" data-i18n="navWork" class="mobile-link block py-3 text-sm font-medium tracking-widest uppercase text-silverMuted hover:text-skyElectric border-b border-white/5">Our Work</a>
+            <a href="#contact" data-i18n="navContact" class="mobile-link block py-3 text-sm font-medium tracking-widest uppercase text-silverMuted hover:text-skyElectric">Contact</a>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         HERO SECTION (Full-Viewport with herobg.jpg & Lightened Overlay)
+    ====================================================================== -->
+    <section id="top" class="relative min-h-screen flex items-center justify-center overflow-hidden bg-slateDeep">
+        <!-- Fallback Architectural Background Gradient -->
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,#1E293B_0%,#111827_80%)]"></div>
+
+        <!-- Primary Hero Background Image (herobg.jpg) -->
+        <img 
+            src="herobg.jpg" 
+            alt="MC Future Design Luxury Home Remodeling in Orlando, FL" 
+            onerror="this.style.display='none';"
+            class="absolute inset-0 w-full h-full object-cover object-center opacity-85"
+        />
+
+        <!-- Lightened Slate-Navy Gradient Overlay so herobg.jpg shines through clearly -->
+        <div class="absolute inset-0 bg-gradient-to-b from-[#111827]/55 via-[#182236]/45 to-[#111827]/80"></div>
+
+        <!-- Hero Content Container -->
+        <div class="relative z-10 max-w-5xl mx-auto px-6 sm:px-10 py-24 text-center">
+            <!-- Eyebrow / Subheader -->
+            <p data-i18n="heroEyebrow" class="text-xs sm:text-sm md:text-base font-semibold tracking-[0.26em] uppercase text-skyElectric mb-6 drop-shadow">
+                REMODELING &amp; RENOVATION &bull; ORLANDO, FL &amp; SURROUNDING AREAS
+            </p>
+
+            <!-- Main Display Headline -->
+            <h1 data-i18n="heroHeadline" class="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-wide text-silverLight leading-[1.15] mb-6 drop-shadow-md">
+                Precision Craftsmanship for Modern Living
+            </h1>
+
+            <!-- Supporting Line -->
+            <p data-i18n="heroSubtext" class="max-w-2xl mx-auto text-base sm:text-lg md:text-xl text-silverMuted font-light leading-relaxed mb-10 drop-shadow">
+                Transforming residential interiors and exteriors across Orlando, FL and surrounding communities with enduring quality.
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5">
+                <a 
+                    href="#contact" 
+                    data-i18n="heroCtaPrimary"
+                    class="w-full sm:w-auto px-8 py-4 rounded-xl bg-cobalt hover:bg-blue-500 text-white font-semibold text-sm tracking-[0.16em] uppercase transition-all duration-200 shadow-lg shadow-cobalt/30"
+                >
+                    Request a Consultation
+                </a>
+                <a 
+                    href="#work" 
+                    data-i18n="heroCtaSecondary"
+                    class="w-full sm:w-auto px-8 py-4 rounded-xl bg-navySurface/80 hover:bg-navySurface border border-white/20 hover:border-skyElectric text-silverLight font-semibold text-sm tracking-[0.16em] uppercase transition-all duration-200 backdrop-blur-sm"
+                >
+                    View Our Work
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SERVICES SECTION (Unboxed, No Icons, No Overexplaining, Dissolve Intro)
+    ====================================================================== -->
+    <section id="services" class="relative py-24 sm:py-32 bg-navySurface border-t border-white/10 overflow-hidden">
+        <!-- Ambient Subtle Cobalt Glow -->
+        <div class="pointer-events-none absolute -top-28 right-1/4 w-96 h-96 rounded-full bg-cobalt/10 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-28 left-1/4 w-96 h-96 rounded-full bg-skyElectric/10 blur-3xl"></div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-6 sm:px-10">
+            <!-- Section Heading (No eyebrow subheader above) -->
+            <div class="mb-14 sm:mb-16">
+                <h2 data-i18n="servicesHeading" class="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-wider uppercase text-silverLight">
+                    Services
+                </h2>
+                <div class="mt-4 h-0.5 w-20 bg-gradient-to-r from-cobalt to-skyElectric"></div>
+            </div>
+
+            <!-- Unboxed Architectural List with Dissolve Animation -->
+            <div class="border-t border-white/15">
+                <!-- 01 -->
+                <div class="dissolve-item service-row group border-b border-white/15 py-7 sm:py-9 flex items-baseline gap-6 sm:gap-10 transition-transform duration-300 hover:translate-x-2" style="transition-delay: 0ms;">
+                    <span class="font-display text-sm sm:text-base font-semibold tracking-widest text-skyElectric/80 group-hover:text-skyElectric transition-colors">
+                        01
+                    </span>
+                    <h3 data-i18n="service1" class="font-display text-xl sm:text-2xl md:text-3xl font-semibold tracking-wide text-silverLight group-hover:text-white transition-colors">
+                        Kitchen &amp; Bathroom Remodels
+                    </h3>
+                </div>
+
+                <!-- 02 -->
+                <div class="dissolve-item service-row group border-b border-white/15 py-7 sm:py-9 flex items-baseline gap-6 sm:gap-10 transition-transform duration-300 hover:translate-x-2" style="transition-delay: 90ms;">
+                    <span class="font-display text-sm sm:text-base font-semibold tracking-widest text-skyElectric/80 group-hover:text-skyElectric transition-colors">
+                        02
+                    </span>
+                    <h3 data-i18n="service2" class="font-display text-xl sm:text-2xl md:text-3xl font-semibold tracking-wide text-silverLight group-hover:text-white transition-colors">
+                        Patios &amp; Terraces
+                    </h3>
+                </div>
+
+                <!-- 03 -->
+                <div class="dissolve-item service-row group border-b border-white/15 py-7 sm:py-9 flex items-baseline gap-6 sm:gap-10 transition-transform duration-300 hover:translate-x-2" style="transition-delay: 180ms;">
+                    <span class="font-display text-sm sm:text-base font-semibold tracking-widest text-skyElectric/80 group-hover:text-skyElectric transition-colors">
+                        03
+                    </span>
+                    <h3 data-i18n="service3" class="font-display text-xl sm:text-2xl md:text-3xl font-semibold tracking-wide text-silverLight group-hover:text-white transition-colors">
+                        Flooring (Vinyl &amp; Tile)
+                    </h3>
+                </div>
+
+                <!-- 04 -->
+                <div class="dissolve-item service-row group border-b border-white/15 py-7 sm:py-9 flex items-baseline gap-6 sm:gap-10 transition-transform duration-300 hover:translate-x-2" style="transition-delay: 270ms;">
+                    <span class="font-display text-sm sm:text-base font-semibold tracking-widest text-skyElectric/80 group-hover:text-skyElectric transition-colors">
+                        04
+                    </span>
+                    <h3 data-i18n="service4" class="font-display text-xl sm:text-2xl md:text-3xl font-semibold tracking-wide text-silverLight group-hover:text-white transition-colors">
+                        Interior &amp; Exterior Painting
+                    </h3>
+                </div>
+
+                <!-- 05 -->
+                <div class="dissolve-item service-row group border-b border-white/15 py-7 sm:py-9 flex items-baseline gap-6 sm:gap-10 transition-transform duration-300 hover:translate-x-2" style="transition-delay: 360ms;">
+                    <span class="font-display text-sm sm:text-base font-semibold tracking-widest text-skyElectric/80 group-hover:text-skyElectric transition-colors">
+                        05
+                    </span>
+                    <h3 data-i18n="service5" class="font-display text-xl sm:text-2xl md:text-3xl font-semibold tracking-wide text-silverLight group-hover:text-white transition-colors">
+                        Door &amp; Window Installation
+                    </h3>
+                </div>
+
+                <!-- 06 -->
+                <div class="dissolve-item service-row group border-b border-white/15 py-7 sm:py-9 flex items-baseline gap-6 sm:gap-10 transition-transform duration-300 hover:translate-x-2" style="transition-delay: 450ms;">
+                    <span class="font-display text-sm sm:text-base font-semibold tracking-widest text-skyElectric/80 group-hover:text-skyElectric transition-colors">
+                        06
+                    </span>
+                    <h3 data-i18n="service6" class="font-display text-xl sm:text-2xl md:text-3xl font-semibold tracking-wide text-silverLight group-hover:text-white transition-colors">
+                        Plumbing &amp; Electrical Work
+                    </h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         PORTFOLIO / OUR WORK SECTION (workbg.jpg Background + s1.jpg - s6.jpg)
+    ====================================================================== -->
+    <section id="work" class="relative py-24 sm:py-32 bg-slateDeep border-t border-white/10 overflow-hidden">
+        <!-- Background Image (workbg.jpg) -->
+        <img 
+            src="workbg.jpg" 
+            alt="MC Future Design Portfolio Backdrop" 
+            onerror="this.style.display='none';"
+            class="absolute inset-0 w-full h-full object-cover object-center opacity-75"
+        />
+
+        <!-- Matching Slate-Navy Gradient Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-b from-[#111827]/70 via-[#182236]/60 to-[#111827]/85"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-6 sm:px-10">
+            <!-- Section Heading (No eyebrow subheader above) -->
+            <div class="mb-14 sm:mb-16">
+                <h2 data-i18n="workHeading" class="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-wider uppercase text-silverLight">
+                    Our Work
+                </h2>
+                <div class="mt-4 h-0.5 w-20 bg-gradient-to-r from-cobalt to-skyElectric"></div>
+            </div>
+
+            <!-- Pure Visual Showcase Grid (No Text Descriptions on Images) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Image 1 -->
+                <button 
+                    type="button" 
+                    onclick="openLightbox('s1.jpg')" 
+                    aria-label="View Project 1"
+                    class="group relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-navySurface border border-white/15 hover:border-skyElectric/60 shadow-xl focus:outline-none cursor-zoom-in"
+                >
+                    <img 
+                        src="s1.jpg" 
+                        alt="MC Future Design Remodeling Project 1" 
+                        onerror="handleImageFallback(this, 's1.jpg')"
+                        class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
+                </button>
+
+                <!-- Image 2 -->
+                <button 
+                    type="button" 
+                    onclick="openLightbox('s2.jpg')" 
+                    aria-label="View Project 2"
+                    class="group relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-navySurface border border-white/15 hover:border-skyElectric/60 shadow-xl focus:outline-none cursor-zoom-in"
+                >
+                    <img 
+                        src="s2.jpg" 
+                        alt="MC Future Design Remodeling Project 2" 
+                        onerror="handleImageFallback(this, 's2.jpg')"
+                        class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
+                </button>
+
+                <!-- Image 3 -->
+                <button 
+                    type="button" 
+                    onclick="openLightbox('s3.jpg')" 
+                    aria-label="View Project 3"
+                    class="group relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-navySurface border border-white/15 hover:border-skyElectric/60 shadow-xl focus:outline-none cursor-zoom-in"
+                >
+                    <img 
+                        src="s3.jpg" 
+                        alt="MC Future Design Remodeling Project 3" 
+                        onerror="handleImageFallback(this, 's3.jpg')"
+                        class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
+                </button>
+
+                <!-- Image 4 -->
+                <button 
+                    type="button" 
+                    onclick="openLightbox('s4.jpg')" 
+                    aria-label="View Project 4"
+                    class="group relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-navySurface border border-white/15 hover:border-skyElectric/60 shadow-xl focus:outline-none cursor-zoom-in"
+                >
+                    <img 
+                        src="s4.jpg" 
+                        alt="MC Future Design Remodeling Project 4" 
+                        onerror="handleImageFallback(this, 's4.jpg')"
+                        class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
+                </button>
+
+                <!-- Image 5 -->
+                <button 
+                    type="button" 
+                    onclick="openLightbox('s5.jpg')" 
+                    aria-label="View Project 5"
+                    class="group relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-navySurface border border-white/15 hover:border-skyElectric/60 shadow-xl focus:outline-none cursor-zoom-in"
+                >
+                    <img 
+                        src="s5.jpg" 
+                        alt="MC Future Design Remodeling Project 5" 
+                        onerror="handleImageFallback(this, 's5.jpg')"
+                        class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
+                </button>
+
+                <!-- Image 6 -->
+                <button 
+                    type="button" 
+                    onclick="openLightbox('s6.jpg')" 
+                    aria-label="View Project 6"
+                    class="group relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-navySurface border border-white/15 hover:border-skyElectric/60 shadow-xl focus:outline-none cursor-zoom-in"
+                >
+                    <img 
+                        src="s6.jpg" 
+                        alt="MC Future Design Remodeling Project 6" 
+                        onerror="handleImageFallback(this, 's6.jpg')"
+                        class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         CONTACT US SECTION (Clickable Call, Text & Email Action Buttons)
+    ====================================================================== -->
+    <section id="contact" class="relative py-24 sm:py-32 bg-navySurface border-t border-white/10">
+        <div class="max-w-5xl mx-auto px-6 sm:px-10">
+            <!-- Section Heading (No eyebrow subheader above) -->
+            <div class="mb-10">
+                <h2 data-i18n="contactHeading" class="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-wider uppercase text-silverLight">
+                    Contact Us
+                </h2>
+                <div class="mt-4 h-0.5 w-20 bg-gradient-to-r from-cobalt to-skyElectric"></div>
+            </div>
+
+            <!-- Orlando Service Area Message -->
+            <p data-i18n="contactDescription" class="max-w-2xl text-base sm:text-lg text-silverMuted font-light leading-relaxed mb-12">
+                Proudly serving Orlando, FL &amp; surrounding areas. Call, text, or email us directly to discuss your remodeling project.
+            </p>
+
+            <!-- Three Full-Area Clickable Action Buttons -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+                <!-- Call Button -->
+                <a 
+                    href="tel:7867782790" 
+                    class="group flex flex-col justify-between p-6 sm:p-8 rounded-2xl bg-cobalt hover:bg-blue-500 text-white border border-skyElectric/40 shadow-lg shadow-cobalt/25 transition-all duration-200 hover:-translate-y-1"
+                >
+                    <span data-i18n="contactCallLabel" class="text-xs font-semibold tracking-[0.2em] uppercase text-blue-100 mb-3">
+                        Call Us
+                    </span>
+                    <span class="font-display text-lg sm:text-xl font-bold tracking-wider text-white">
+                        786-778-2790
+                    </span>
+                </a>
+
+                <!-- Text Button -->
+                <a 
+                    href="sms:7867782790" 
+                    class="group flex flex-col justify-between p-6 sm:p-8 rounded-2xl bg-slateDeep hover:bg-slate-800 text-silverLight border border-skyElectric/40 hover:border-skyElectric shadow-lg transition-all duration-200 hover:-translate-y-1"
+                >
+                    <span data-i18n="contactTextLabel" class="text-xs font-semibold tracking-[0.2em] uppercase text-skyElectric mb-3">
+                        Text Message
+                    </span>
+                    <span class="font-display text-lg sm:text-xl font-bold tracking-wider text-silverLight">
+                        786-778-2790
+                    </span>
+                </a>
+
+                <!-- Email Button -->
+                <a 
+                    href="mailto:mcfuturedesign9@gmail.com" 
+                    class="group flex flex-col justify-between p-6 sm:p-8 rounded-2xl bg-slateDeep hover:bg-slate-800 text-silverLight border border-skyElectric/40 hover:border-skyElectric shadow-lg transition-all duration-200 hover:-translate-y-1"
+                >
+                    <span data-i18n="contactEmailLabel" class="text-xs font-semibold tracking-[0.2em] uppercase text-skyElectric mb-3">
+                        Email Us
+                    </span>
+                    <span class="text-sm sm:text-base font-semibold tracking-wide text-silverLight break-all">
+                        mcfuturedesign9@gmail.com
+                    </span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         FOOTER (Orlando, FL under Name on Left | Copyright on Right | Site Credit)
+    ====================================================================== -->
+    <footer class="bg-slateDeep border-t border-white/10 pt-12 pb-8 text-silverMuted text-xs">
+        <div class="max-w-7xl mx-auto px-6 sm:px-10">
+            <!-- Top Row -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-6 pb-8 border-b border-white/10">
+                <!-- Left Side: Logo, Company Name & Orlando, FL -->
+                <div class="flex items-center gap-4">
+                    <img 
+                        src="logo.jpg" 
+                        alt="MC Future Design Logo" 
+                        onerror="this.onerror=null; this.src='https://placehold.co/96x96/182236/38BDF8?text=MC';"
+                        class="h-12 w-12 rounded-full object-cover border border-skyElectric/40 shrink-0"
+                    />
+                    <div class="flex flex-col text-left">
+                        <span class="font-display text-sm sm:text-base font-bold tracking-[0.14em] uppercase text-silverLight">
+                            MC Future Design
+                        </span>
+                        <span data-i18n="footerLocation" class="text-[11px] font-medium tracking-[0.2em] uppercase text-skyElectric mt-1">
+                            Orlando, FL
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Right Side: Dynamic Current Year & All Rights Reserved -->
+                <div class="text-center sm:text-right tracking-wider text-silverMuted">
+                    &copy; <span id="current-year"></span> MC Future Design. <span data-i18n="footerRights">All Rights Reserved.</span>
+                    <br>Site by <a href="https://bradshawworks.com"><u>Bradshawworks.com</u></a>
+                </div>
+
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         PORTFOLIO LIGHTBOX MODAL
+    ====================================================================== -->
+    <div id="lightbox-modal" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden bg-slateDeep/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-10 cursor-zoom-out">
+        <button 
+            type="button" 
+            onclick="closeLightbox()" 
+            aria-label="Close Image Preview" 
+            class="absolute top-6 right-6 p-2 rounded-lg bg-navySurface border border-white/15 text-silverLight hover:text-skyElectric transition-colors cursor-pointer"
+        >
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+        <img 
+            id="lightbox-img" 
+            src="" 
+            alt="Expanded Remodeling Project" 
+            onclick="event.stopPropagation()" 
+            class="max-h-[86vh] max-w-full object-contain rounded-xl border border-white/20 shadow-2xl cursor-default" 
+        />
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT: Bilingual Toggle, Dissolve Reveal, Mobile Menu & Lightbox
+    ====================================================================== -->
+    <script>
+        // 1. Dynamic Footer Year
+        const yearEl = document.getElementById('current-year');
+        if (yearEl) {
+            yearEl.textContent = new Date().getFullYear();
+        }
+
+        // 2. English / Spanish Translation Dictionary
+        const translations = {
+            en: {
+                langLabel: "EN / ES",
+                headerTagline: "Remodeling & Renovation",
+                navServices: "Services",
+                navWork: "Our Work",
+                navContact: "Contact",
+                heroEyebrow: "REMODELING & RENOVATION • ORLANDO, FL & SURROUNDING AREAS",
+                heroHeadline: "Precision Craftsmanship for Modern Living",
+                heroSubtext: "Transforming residential interiors and exteriors across Orlando, FL and surrounding communities with enduring quality.",
+                heroCtaPrimary: "Request a Consultation",
+                heroCtaSecondary: "View Our Work",
+                servicesHeading: "Services",
+                service1: "Kitchen & Bathroom Remodels",
+                service2: "Patios & Terraces",
+                service3: "Flooring (Vinyl & Tile)",
+                service4: "Interior & Exterior Painting",
+                service5: "Door & Window Installation",
+                service6: "Plumbing & Electrical Work",
+                workHeading: "Our Work",
+                contactHeading: "Contact Us",
+                contactDescription: "Proudly serving Orlando, FL & surrounding areas. Call, text, or email us directly to discuss your remodeling project.",
+                contactCallLabel: "Call Us",
+                contactTextLabel: "Text Message",
+                contactEmailLabel: "Email Us",
+                footerLocation: "Orlando, FL",
+                footerRights: "All Rights Reserved."
+            },
+            es: {
+                langLabel: "ES / EN",
+                headerTagline: "Remodelación y Renovación",
+                navServices: "Servicios",
+                navWork: "Nuestro Trabajo",
+                navContact: "Contacto",
+                heroEyebrow: "REMODELACIÓN Y RENOVACIÓN • ORLANDO, FL Y ÁREAS CIRCUNDANTES",
+                heroHeadline: "Artesanía de Precisión para la Vida Moderna",
+                heroSubtext: "Transformando interiores y exteriores residenciales en Orlando, FL y comunidades cercanas con calidad duradera.",
+                heroCtaPrimary: "Solicitar una Consulta",
+                heroCtaSecondary: "Ver Nuestro Trabajo",
+                servicesHeading: "Servicios",
+                service1: "Remodelación de Cocinas y Baños",
+                service2: "Patios y Terrazas",
+                service3: "Pisos (Vinilo y Azulejo)",
+                service4: "Pintura Interior y Exterior",
+                service5: "Instalación de Puertas y Ventanas",
+                service6: "Plomería y Electricidad",
+                workHeading: "Nuestro Trabajo",
+                contactHeading: "Contáctanos",
+                contactDescription: "Sirviendo con orgullo a Orlando, FL y áreas circundantes. Llámenos, envíenos un mensaje de texto o un correo electrónico para hablar sobre su proyecto.",
+                contactCallLabel: "Llámanos",
+                contactTextLabel: "Mensaje de Texto",
+                contactEmailLabel: "Envíanos un Correo",
+                footerLocation: "Orlando, FL",
+                footerRights: "Todos los Derechos Reservados."
+            }
+        };
+
+        let currentLang = 'en';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'es' : 'en';
+            document.documentElement.lang = currentLang;
+
+            const dict = translations[currentLang];
+            const langLabel = document.getElementById('lang-label');
+            if (langLabel) {
+                langLabel.textContent = dict.langLabel;
+            }
+
+            document.querySelectorAll('[data-i18n]').forEach((el) => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) {
+                    el.textContent = dict[key];
+                }
+            });
+        }
+
+        // 3. Scroll-Triggered Dissolve Animation with Guaranteed Fallback
+        document.addEventListener('DOMContentLoaded', () => {
+            const dissolveItems = document.querySelectorAll('.dissolve-item');
+
+            const revealAll = () => {
+                dissolveItems.forEach((item) => item.classList.add('is-visible'));
+            };
+
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries, obs) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            obs.unobserve(entry.target);
+                        }
+                    });
+                }, {
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -20px 0px'
+                });
+
+                dissolveItems.forEach((item) => observer.observe(item));
+
+                // Fallback timer ensures items never stay invisible in sandboxed previews
+                setTimeout(revealAll, 1600);
+            } else {
+                revealAll();
+            }
+        });
+
+        // 4. Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconOpen = document.getElementById('icon-menu-open');
+        const iconClose = document.getElementById('icon-menu-close');
+
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                mobileMenu.classList.toggle('hidden', !isHidden);
+                if (iconOpen && iconClose) {
+                    iconOpen.classList.toggle('hidden', isHidden);
+                    iconClose.classList.toggle('hidden', !isHidden);
+                }
+            });
+
+            document.querySelectorAll('.mobile-link').forEach((link) => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    if (iconOpen && iconClose) {
+                        iconOpen.classList.remove('hidden');
+                        iconClose.classList.add('hidden');
+                    }
+                });
+            });
+        }
+
+        // 5. Image Fallback Handler for Local Portfolio Files
+        function handleImageFallback(imgEl, label) {
+            imgEl.onerror = null;
+            imgEl.src = `https://placehold.co/800x1000/182236/38BDF8?text=${encodeURIComponent(label)}`;
+        }
+
+        // 6. Portfolio Lightbox Modal
+        const lightboxModal = document.getElementById('lightbox-modal');
+        const lightboxImg = document.getElementById('lightbox-img');
+
+        function openLightbox(src) {
+            if (!lightboxModal || !lightboxImg) return;
+            lightboxImg.src = src;
+            lightboxImg.onerror = function() {
+                this.onerror = null;
+                this.src = `https://placehold.co/1000x1250/182236/38BDF8?text=${encodeURIComponent(src)}`;
+            };
+            lightboxModal.classList.remove('hidden');
+            document.body.classList.add('modal-open');
+        }
+
+        function closeLightbox() {
+            if (!lightboxModal || !lightboxImg) return;
+            lightboxModal.classList.add('hidden');
+            document.body.classList.remove('modal-open');
+            setTimeout(() => {
+                lightboxImg.src = '';
+            }, 150);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && lightboxModal && !lightboxModal.classList.contains('hidden')) {
+                closeLightbox();
+            }
+        });
+    </script>
+</body>
+</html>
